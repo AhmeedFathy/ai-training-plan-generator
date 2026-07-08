@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AI Training Plan Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 18px; color: #17202a; }
+    h1 { font-size: 30px; margin-bottom: 8px; }
+    p { color: #52616b; }
+    label { display: block; margin-top: 16px; font-weight: 700; }
+    input, select, textarea, button { width: 100%; padding: 11px; margin-top: 6px; border: 1px solid #ccd3d8; border-radius: 6px; font-size: 15px; }
+    button { margin-top: 20px; background: #0f766e; color: white; border: 0; font-weight: 700; cursor: pointer; }
+    .output { margin-top: 24px; padding: 18px; border: 1px solid #d8dee4; border-radius: 8px; background: #f8fafc; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>AI Training Plan Generator</h1>
+  <p>Create a focused 7-day AI learning plan based on your role, current level, available time, and goal.</p>
+
+  <label>Role</label>
+  <input id="role" placeholder="Example: entry-level software engineer">
+
+  <label>Current skill level</label>
+  <select id="level">
+    <option>Beginner</option>
+    <option>Intermediate</option>
+    <option>Advanced</option>
+  </select>
+
+  <label>Hours available per week</label>
+  <input id="hours" type="number" placeholder="Example: 5">
+
+  <label>Main goal</label>
+  <textarea id="goal" rows="3" placeholder="Example: learn to use AI tools to build small apps faster"></textarea>
+
+  <button onclick="generate()">Generate plan</button>
+
+  <div id="output" class="output">Your plan will appear here.</div>
+
+  <script>
+    function generate() {
+      const role = document.getElementById("role").value || "learner";
+      const level = document.getElementById("level").value;
+      const hours = document.getElementById("hours").value || "3";
+      const goal = document.getElementById("goal").value || "use AI more effectively";
+
+      const plan = `7-Day AI Training Plan
+
+Profile:
+Role: ${role}
+Level: ${level}
+Time: ${hours} hours/week
+Goal: ${goal}
+
+Day 1: Define the outcome
+Write one practical thing you want AI to help you produce. Turn it into a clear success checklist.
+
+Day 2: Prompt basics
+Ask an AI assistant for three approaches. Compare them and choose the simplest one you can finish.
+
+Day 3: Build a first version
+Use AI to draft the structure, then manually review every part. Keep the scope small.
+
+Day 4: Improve with examples
+Give the AI one good example and one bad example. Ask it to revise based on the difference.
+
+Day 5: Debug and verify
+Ask AI to identify likely mistakes, then test the result yourself. Do not trust outputs without checking.
+
+Day 6: Polish the output
+Improve clarity, formatting, and usability. Remove anything that does not support the goal.
+
+Day 7: Reflect and repeat
+Write what worked, what failed, and what prompt you would reuse next time.
+
+Reusable AI prompt:
+"You are my AI training coach. I am a ${level.toLowerCase()} ${role} with ${hours} hours per week. My goal is: ${goal}. Create a practical 7-day plan with daily tasks, expected output, and one checkpoint question per day."`;
+
+      document.getElementById("output").textContent = plan;
+    }
+  </script>
+</body>
+</html>
